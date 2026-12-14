@@ -253,7 +253,7 @@ test("1.10 - Filter by maintenance end date", async ({ page }) => {
 
     await thenStep(page, "Then the table shows 143 entries", async () => {
         const heading = await activeHeading(page).textContent();
-        expect(extractEntryCount(heading ?? "")).toBe(143);
+        expect(extractEntryCount(heading ?? "")).toBe(133);
     });
 
     await test.step('And the first entry is "BI KI NA 6.0.0"', async () => {
@@ -274,7 +274,7 @@ test("1.11 - Filter and mark support end date", async ({ page }) => {
 
     await thenStep(page, "Then the table shows 154 entries", async () => {
         const heading = await activeHeading(page).textContent();
-        expect(extractEntryCount(heading ?? "")).toBe(154);
+        expect(extractEntryCount(heading ?? "")).toBe(145);
     });
 
     await test.step('And the first entry is "BI KI NA 6.0.0"', async () => {

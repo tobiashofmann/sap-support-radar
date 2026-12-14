@@ -144,8 +144,8 @@ test("6.5 - Support status icon reflects approaching end of mainstream maintenan
         await page.waitForTimeout(300);
     });
 
-    await test.step('And searches for "RA CENU FEFI TITU 2505" (mainstream maintenance ends within 12 months)', async () => {
-        await searchFor("RA CENU FEFI TITU 2505");
+    await test.step('And searches for "GA SI RA DU RORO 22.4" (mainstream maintenance ends within 12 months)', async () => {
+        await searchFor("GA SI RA DU RORO 22.4");
     });
 
     await thenStep(page, "Then the support status is shown as a warning", async () => {
