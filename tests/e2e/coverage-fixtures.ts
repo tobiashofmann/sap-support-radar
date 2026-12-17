@@ -13,7 +13,35 @@ import path from "path";
  * once the whole suite has finished) merges all of those files and produces
  * the HTML/lcov report.
  */
-export const test = base.extend<{ collectCoverage: void }>({
+/**
+ * The fixed "today" every test's browser sees (Date/Date.now), unless a spec
+ * overrides it via `test.use({ fixedToday: ... })` (`null` = real clock).
+ *
+ * Support-end logic is relative to today (relative maintenance filters,
+ * red/yellow highlighting, see webapp/model/supportEndThresholds.ts), while
+ * the dates in the bundled mock PAM data (`pv`) are fixed - so without a
+ * frozen clock, entry counts, highlight colors and screenshots drift as time
+ * passes. Noon UTC keeps it the same calendar day in every timezone from
+ * UTC-11 to UTC+11. Only Date is frozen: timers keep running normally, so
+ * UI5's own setTimeout-based rendering is unaffected.
+ *
+ * Changing this date changes the expected values of the date-dependent tests
+ * (1.10, 1.11, 2.6, 6.5) and the screenshot baselines - re-verify them
+ * together.
+ */
+export const FIXED_TODAY = "2026-12-14T12:00:00Z";
+
+export const test = base.extend<{ fixedToday: string | null; freezeClock: void; collectCoverage: void }>({
+    fixedToday: [FIXED_TODAY, { option: true }],
+
+    freezeClock: [async ({ page, fixedToday }, use) => {
+        if (fixedToday !== null) {
+            await page.clock.setFixedTime(new Date(fixedToday));
+        }
+
+        await use();
+    }, { auto: true }],
+
     collectCoverage: [async ({ page }, use, testInfo) => {
         await use();
 

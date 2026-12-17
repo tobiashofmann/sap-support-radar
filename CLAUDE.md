@@ -46,6 +46,10 @@ Tests are Playwright end-to-end specs:
   `tests/e2e/*.spec.ts-snapshots/`, keyed by OS (`-darwin.png`/`-linux.png`) — regenerate with
   `npm run test:e2e:update-snapshots` (current OS) or `npm run test:e2e:update-snapshots:linux`
   (via Docker/Podman, matching the `ubuntu-latest` CI runner) after an intentional UI or data change.
+- The browser's "today" is frozen to `FIXED_TODAY` (`tests/e2e/coverage-fixtures.ts`, via
+  `page.clock.setFixedTime`) for every e2e test, since support-end filters/highlighting are relative to
+  today while `pv`'s dates are fixed. Changing that date changes the date-dependent expectations (1.10,
+  1.11, 2.6, 6.5) and screenshot baselines; `screencast.spec.ts` opts out (`fixedToday: null`).
 - `npm run test:scripts` runs the Node-native unit tests for `scripts/import-pam-csv.ts` (CSV→JSON
   conversion), separate from `npm test`/`test:e2e`.
 

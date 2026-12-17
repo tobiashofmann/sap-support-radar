@@ -118,10 +118,9 @@ test("6.4 - Open support portal", async ({ page }) => {
 
 /*
  * This test asserts on a specific product's support-end state, which
- * depends on today's date relative to its fixed eomm date (see
- * testcases.md's general test instructions, similar caveat as 1.10/1.11).
- * Verified live against the bundled (mock) PAM.json on 2026-10-11 and may
- * need re-verification if this suite starts failing.
+ * depends on "today" relative to its fixed eomm date. The browser clock is
+ * frozen to FIXED_TODAY (see coverage-fixtures.ts), so it stays valid as
+ * long as neither that date nor `pv` changes.
  */
 test("6.5 - Support status icon reflects approaching end of mainstream maintenance", async ({ page }) => {
     const searchFor = async (version: string): Promise<void> => {

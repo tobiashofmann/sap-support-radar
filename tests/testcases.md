@@ -9,8 +9,7 @@ General test instructions
 - the app has no backend/persistence; navigate between pages via the UI, not via a page reload, unless a test explicitly says to reload
 - start URL: <http://localhost:8080/index.html> (via `npm start`)
 - use a consistent browser and window size for all screenshots
-- entry counts for the relative maintenance filters (1.10, 1.11) depend on the current date and may need to be re-verified over time
-- the support-end state shown on specific products (6.5) also depends on the current date and may need to be re-verified over time
+- "today" is fixed to 14.12.2026 in the browser (see `FIXED_TODAY` in `tests/e2e/coverage-fixtures.ts`); entry counts for the relative maintenance filters (1.10, 1.11) and the support-end state shown on specific products (6.5) are only valid for that date
 
 ## Tests per view
 
@@ -166,7 +165,7 @@ Then 4 filters are shown
 
 Given the table shows 1554 entries
 When the user selects "In 3 Months" from the "Mainstream Maintenance" filter
-Then the table shows 143 entries
+Then the table shows 133 entries
 And the first entry is "BI KI NA 6.0.0"
 
 <a id="test-1-11"></a>
@@ -175,7 +174,7 @@ And the first entry is "BI KI NA 6.0.0"
 
 Given the table shows 1554 entries
 When the user selects "In 6 Months" from the "Mainstream Maintenance" filter
-Then the table shows 154 entries
+Then the table shows 145 entries
 And the first entry is "BI KI NA 6.0.0"
 When the user selects "3 months" from "Mark entries"
 Then the first 10 entries are marked in red
@@ -537,5 +536,5 @@ Then clicking "Open support portal" opens the entry's SAP Support Portal URL in 
 Given the user searches for "KI PO TEBADA 4.3" (mainstream maintenance ends within 6 months)
 Then the support status is shown as critical (error)
 When the user navigates back to the Main table
-And searches for "RA CENU FEFI TITU 2505" (mainstream maintenance ends within 12 months)
+And searches for "GA SI RA DU RORO 22.4" (mainstream maintenance ends within 12 months)
 Then the support status is shown as a warning

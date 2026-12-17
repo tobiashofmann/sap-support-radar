@@ -28,7 +28,8 @@ import {
  * Guarded behind SCREENCAST=1 so a plain `npm run test:e2e`/`npm test`
  * never picks this spec up against the regular fictional PAM.json.
  */
-test.use({ video: "on" });
+// Real PAM data, real "today" - the frozen test clock (see coverage-fixtures.ts) only fits the mock data.
+test.use({ video: "on", fixedToday: null });
 
 /** Clicks the table row whose first (version) cell matches exactly - unlike `.first()`, this tolerates more than one search match. */
 async function clickRowByVersion(page: Page, tableId: string, version: string): Promise<void> {

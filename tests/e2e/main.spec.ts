@@ -235,10 +235,9 @@ test("1.9 - Hide additional filters", async ({ page }) => {
 });
 
 /*
- * These two tests assert on live counts that depend on today's date (see
- * testcases.md's general instructions). The values below were verified live
- * against the bundled (mock) PAM.json on 2026-10-11 and may need
- * re-verification if this suite starts failing.
+ * These two tests assert on counts that depend on "today". The browser clock
+ * is frozen to FIXED_TODAY (see coverage-fixtures.ts), so the values below
+ * stay valid as long as neither that date nor `pv` changes.
  */
 test("1.10 - Filter by maintenance end date", async ({ page }) => {
     await test.step("Given the table shows 1554 entries", async () => {
@@ -251,7 +250,7 @@ test("1.10 - Filter by maintenance end date", async ({ page }) => {
         await page.waitForTimeout(300);
     });
 
-    await thenStep(page, "Then the table shows 143 entries", async () => {
+    await thenStep(page, "Then the table shows 133 entries", async () => {
         const heading = await activeHeading(page).textContent();
         expect(extractEntryCount(heading ?? "")).toBe(133);
     });
@@ -272,7 +271,7 @@ test("1.11 - Filter and mark support end date", async ({ page }) => {
         await page.waitForTimeout(300);
     });
 
-    await thenStep(page, "Then the table shows 154 entries", async () => {
+    await thenStep(page, "Then the table shows 145 entries", async () => {
         const heading = await activeHeading(page).textContent();
         expect(extractEntryCount(heading ?? "")).toBe(145);
     });
